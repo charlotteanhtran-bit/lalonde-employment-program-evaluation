@@ -1,14 +1,14 @@
 # Employment Program Evaluation — LaLonde
 
-How much does the choice of comparison change the result of an employment-program evaluation? This project uses historical earnings data to compare National Supported Work (NSW) participants with a group from the Panel Study of Income Dynamics (PSID).
+How much does the choice of comparison change the result of an employment-program evaluation? This project uses historical earnings data to compare National Supported Work (NSW) participants with the Current Population Survey comparison subset (CPS-3).
 
 The main finding is that the answer changes with the model. Participants earned less in the raw comparison, but the difference turns positive after adjusting for their starting circumstances. Adding nonlinear terms weakens that result.
 
 ## Results
 
-The sample contains 614 people: 185 NSW participants and 429 PSID comparison observations. Earnings are measured in 1978 US dollars.
+The sample contains 614 people: 185 NSW participants and 429 CPS-3 comparison observations. The outcome is 1978 earnings, expressed in 1982 US dollars.
 
-| Comparison | Earnings difference: NSW minus PSID | 95% interval |
+| Comparison | Earnings difference: NSW minus CPS-3 | 95% interval |
 | --- | ---: | ---: |
 | Raw group means | −$635 | See the Welch interval in [summary.json](reports/summary.json) |
 | OLS with baseline controls | +$1,548 | $94 to $3,003 |
@@ -16,7 +16,7 @@ The sample contains 614 people: 185 NSW participants and 429 PSID comparison obs
 
 The raw difference has a Welch p-value of 0.349. For the baseline-adjusted model, the HC2 robust p-value is 0.037.
 
-The sign change matters because these groups were different before the program. Mean 1974 earnings were about $2,096 for NSW participants and $5,619 for the PSID group. The standardized mean difference for the dataset's Black indicator was 1.668. Regression adjusts for the recorded differences, but it cannot account for everything that may have affected participation and later earnings.
+The sign change matters because these groups were different before the program. Mean 1974 earnings were about $2,096 for NSW participants and $5,619 for the CPS-3 group. The standardized mean difference for the dataset's Black indicator was 1.668. Regression adjusts for the recorded differences, but it cannot account for everything that may have affected participation and later earnings.
 
 ![Earnings differences across regression specifications](reports/specification_sensitivity.png)
 
@@ -39,7 +39,7 @@ The sensitivity chart uses HC2 OLS intervals throughout. The raw comparison in t
 
 ## What this can tell us
 
-The PSID comparison group was not randomly assigned alongside the NSW participants. These estimates describe earnings differences under different adjustments; they do not establish how much the program caused earnings to change. Unmeasured differences between the groups remain a concern.
+The CPS-3 comparison group was not randomly assigned alongside the NSW participants. These estimates describe earnings differences under different adjustments; they do not establish how much the program caused earnings to change. Unmeasured differences between the groups remain a concern.
 
 This is also a historical sample. It does not directly answer whether a similar program would work today.
 
@@ -76,5 +76,5 @@ GitHub Actions is configured to run those tests and the analysis. The downloader
 This project applies statistical-analysis skills from WQU DS 07 to a public employment-program dataset. It does not include the course's private applicant data or notebook.
 
 - LaLonde, R. J. (1986). “Evaluating the Econometric Evaluations of Training Programs with Experimental Data.” *American Economic Review*, 76(4), 604–620.
-- The LaLonde comparison dataset is also distributed with R's MatchIt package. This script uses the [public CSV mirror](https://raw.githubusercontent.com/robjellis/lalonde/master/lalonde_data.csv).
+- This script uses the [public CSV mirror](https://raw.githubusercontent.com/robjellis/lalonde/master/lalonde_data.csv). Its 185 treated rows match the NSW RE74 treated file, and its 429 comparison rows match CPS-3 in [Dehejia and Wahba’s source data](https://users.nber.org/~rdehejia/nswdata2.html). That page also gives the data-use terms and original citations. [Table 2 of their 1999 paper](https://users.nber.org/~rdehejia/%21%40%24DRM/Lecture%2006/supplemental/dehejia_wahba_jasa.pdf#page=5) documents the dollar basis for the outcome.
 - Source details and the checksum are recorded in [data_provenance.json](data_provenance.json). Keep the source attribution when reusing the data.

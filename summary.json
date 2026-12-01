@@ -19,8 +19,8 @@
     93.59444447718647,
     3002.8931595215017
   ],
-  "currency_units": "1978 US dollars (as recorded in source data)",
-  "causal_interpretation": "Associational comparison: PSID units are not randomized NSW controls.",
+  "currency_units": "1982 US dollars",
+  "causal_interpretation": "Associational comparison: CPS-3 units are not randomized NSW controls.",
   "diagnostics": {
     "baseline_balance": [
       {

@@ -1,4 +1,4 @@
-"""Compare NSW and PSID earnings in the LaLonde data."""
+"""Compare NSW and CPS-3 earnings in the LaLonde data."""
 from __future__ import annotations
 
 import argparse
@@ -85,8 +85,8 @@ def analyze(data: pd.DataFrame) -> dict:
         "adjusted_ols_robust_se_HC2": float(model.bse["treat"]),
         "adjusted_ols_p_value": float(model.pvalues["treat"]),
         "adjusted_ols_95pct_ci": [float(x) for x in model.conf_int().loc["treat"]],
-        "currency_units": "1978 US dollars (as recorded in source data)",
-        "causal_interpretation": "Associational comparison: PSID units are not randomized NSW controls.",
+        "currency_units": "1982 US dollars",
+        "causal_interpretation": "Associational comparison: CPS-3 units are not randomized NSW controls.",
     }
 
 def diagnostics(data: pd.DataFrame) -> dict:
@@ -122,13 +122,13 @@ def diagnostics(data: pd.DataFrame) -> dict:
         ax.errorbar(row["estimate"], i, xerr=[[row["estimate"]-row["ci_low"]], [row["ci_high"]-row["estimate"]]], fmt="o", capsize=4)
     ax.set_yticks(range(len(rows)), [r["specification"] for r in rows])
     ax.axvline(0, color="gray", linestyle="--")
-    ax.set(xlabel="Adjusted/unadjusted earnings difference (1978 USD), 95% HC2 intervals", title="Observational estimates depend on adjustment")
+    ax.set(xlabel="Adjusted/unadjusted earnings difference (1982 USD), 95% HC2 intervals", title="Observational estimates depend on adjustment")
     fig.tight_layout(); fig.savefig(OUT / "specification_sensitivity.png", dpi=160); plt.close(fig)
     fig, axes = plt.subplots(2, 2, figsize=(10, 7))
     for col, ax in zip(["age", "educ", "re74", "re75"], axes.flat):
         values = sample[col]
         bins = np.histogram_bin_edges(values, bins=20)
-        for group, label in [(0, "PSID"), (1, "NSW")]:
+        for group, label in [(0, "CPS-3"), (1, "NSW")]:
             ax.hist(sample.loc[sample.treat.eq(group), col], bins=bins, density=True, alpha=.45, label=label)
         ax.set(title=col, ylabel="Density")
         ax.legend()
@@ -151,8 +151,8 @@ def main() -> None:
     (OUT / "summary.json").write_text(json.dumps(result, indent=2) + chr(10))
     fig, ax = plt.subplots(figsize=(8, 5))
     groups = [plot_sample.loc[plot_sample.treat == 0, "re78"], plot_sample.loc[plot_sample.treat == 1, "re78"]]
-    ax.boxplot(groups, tick_labels=["PSID comparison", "NSW treatment"], showfliers=False)
-    ax.set(title="1978 earnings by comparison group", ylabel="Earnings (1978 USD)")
+    ax.boxplot(groups, tick_labels=["CPS-3 comparison", "NSW treatment"], showfliers=False)
+    ax.set(title="1978 earnings by comparison group", ylabel="Earnings (1982 USD)")
     fig.tight_layout()
     fig.savefig(OUT / "earnings_by_group.png", dpi=160)
     print(json.dumps(result, indent=2))

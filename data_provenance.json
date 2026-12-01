@@ -4,5 +4,9 @@
   "bytes": 26824,
   "retrieved_utc": "2026-11-09",
   "source_url": "https://raw.githubusercontent.com/robjellis/lalonde/master/lalonde_data.csv",
-  "note": "Public mirror; checksum identifies reviewed bytes. Dataset rights remain with upstream sources."
+  "note": "Public mirror; checksum identifies reviewed bytes. Dataset rights remain with upstream sources.",
+  "original_data_url": "https://users.nber.org/~rdehejia/nswdata2.html",
+  "treatment_source": "NSW RE74 treated (185 rows)",
+  "comparison_source": "Current Population Survey comparison subset CPS-3 (429 rows)",
+  "outcome": "1978 earnings in 1982 US dollars"
 }
